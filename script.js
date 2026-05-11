@@ -13,3 +13,11 @@ const scoreTitle = document.querySelector(".score_titile")
 let gameState = "Start";
 img.style.display = 'none'
 message.classList.add("messageStyle")
+
+document.addEventListener('keydown', e => {
+    if(e.key == "Enter" || gameState != "Play"){
+        document.querySelectorAll(".pipe_sprite").forEach(e => {
+            e.remove
+        })
+    }
+})
