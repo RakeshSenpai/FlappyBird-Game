@@ -37,7 +37,17 @@ function play(){
         pipeSprite.forEach(element => {
             let pipeSpriteProps = element.getBoundingClientRect();
             birdProps = bird.getBoundingClientRect()
-            
+            if(pipeSpriteProps.right <= 0){
+                element.remove();
+            }else{
+                if(birdProps.left < pipeSpriteProps.left + pipeSpriteProps.width && birdProps.left + birdProps.width > pipeSpriteProps.left && birdProps.top < pipeSpriteProps.top + pipeSpriteProps.height && birdProps.top + birdProps.height > pipeSpriteProps.top){
+                    gameState = 'End'
+                    message.innerHTML = "Game Over".fontcolor('red') + '<br>Press Enter to Restart';
+                    message.classList.add('messageStyle')
+                    img.style.display = 'none';
+                    return;
+                }
+            }
         })
     }
 
