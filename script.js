@@ -31,5 +31,14 @@ document.addEventListener('keydown', e => {
 })
 
 function play(){
+    function move(){
+        if(gameState != 'Play') return;
+        let pipeSprite = document.querySelectorAll('.pipe_sprite')
+        pipeSprite.forEach(element => {
+            let pipeSpriteProps = element.getBoundingClientRect();
+            birdProps = bird.getBoundingClientRect()
+            
+        })
+    }
 
 }
